@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografis: Jalan Menuju Karier di Industri Kreatif</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #FFFFFF;
+            background: linear-gradient(135deg, #073B4C 0%, #118AB2 100%);
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeInDown {
+            animation: fadeInDown 1s ease-out;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .card {
+            background-color: rgba(17, 138, 178, 0.7);
+            backdrop-filter: blur(5px);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .flowchart-step {
+            background-color: #06D6A0;
+            color: #073B4C;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            font-weight: bold;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        .flowchart-step::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 15px solid #06D6A0;
+            z-index: -1;
+        }
+        .flowchart-arrow {
+            width: 2px;
+            height: 30px;
+            background-color: #FFD166;
+            margin: 0 auto;
+        }
+        .pyramid-level {
+            clip-path: polygon(10% 0, 90% 0, 100% 100%, 0% 100%);
+            padding: 1rem 2rem;
+            text-align: center;
+            font-weight: bold;
+            margin: 0 auto;
+        }
+        .dashboard-button {
+            background-color: #FFD166;
+            color: #073B4C;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        .dashboard-button:hover {
+            transform: translateY(-2px);
+            background-color: #FF6B6B;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12 animate-fadeInDown">
+            <h1 class="text-4xl md:text-6xl font-black text-white uppercase tracking-wider">Jalan Menuju <span style="color: #FFD166;">Karier</span></h1>
+            <h2 class="text-4xl md:text-6xl font-black uppercase tracking-wider" style="color: #06D6A0;">Industri Kreatif</h2>
+            <p class="mt-4 max-w-3xl mx-auto text-lg text-gray-200">Sebuah panduan visual untuk memahami fondasi, budaya kerja, dan peluang tak terbatas di dunia broadcasting dan perfilman Indonesia.</p>
+        </header>
+
+        <main class="space-y-16">
+
+            <section id="fondasi">
+                <h3 class="text-3xl font-bold text-center mb-8">Bagian 1: Membangun Fondasi Anda 💪</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                    <div class="card md:col-span-2">
+                        <h4 class="text-2xl font-bold mb-4 text-center">Peta Industri: Broadcasting vs. Perfilman</h4>
+                        <p class="text-center mb-6 text-gray-200">Industri kreatif terdiri dari banyak peran penting. Bagan berikut membandingkan divisi utama di bidang broadcasting dan perfilman, menunjukkan betapa luasnya ekosistem ini.</p>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <div>
+                                <h5 class="text-xl font-bold text-center mb-2">Broadcasting 📺</h5>
+                                <div class="chart-container h-80 md:h-96">
+                                    <canvas id="broadcastingChart"></canvas>
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="text-xl font-bold text-center mb-2">Perfilman 🎥</h5>
+                                <div class="chart-container h-80 md:h-96">
+                                    <canvas id="perfilmanChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h4 class="text-2xl font-bold mb-4 text-center">Jenjang Karier 📈</h4>
+                        <p class="text-center mb-6 text-gray-200">Karier di industri ini memiliki jenjang yang jelas. Mulai dari level junior, Anda bisa bertumbuh menjadi spesialis hingga menduduki posisi manajerial strategis.</p>
+                        <div class="space-y-2 flex flex-col items-center">
+                            <div class="pyramid-level w-2/3 text-sm md:text-base" style="background-color: #FF6B6B;">Manajerial</div>
+                            <div class="pyramid-level w-5/6 text-sm md:text-base" style="background-color: #FFD166;">Senior/Spesialis</div>
+                            <div class="pyramid-level w-full text-sm md:text-base" style="background-color: #06D6A0;">Junior</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h4 class="text-2xl font-bold mb-4 text-center">Pilar Profesional 🤝</h4>
+                        <p class="text-center mb-6 text-gray-200">Tiga pilar utama menopang kesuksesan profesional: prosedur yang jelas, keamanan kerja, dan budaya kolaboratif.</p>
+                        <div class="space-y-4">
+                            <div class="flex items-center p-4 rounded-lg" style="background-color: rgba(255,255,255,0.1);">
+                                <span class="text-4xl mr-4">📋</span>
+                                <div>
+                                    <h5 class="font-bold">Prosedur Operasional Standar (POS)</h5>
+                                    <p class="text-sm text-gray-200">Menjamin kualitas dan efisiensi kerja.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center p-4 rounded-lg" style="background-color: rgba(255,255,255,0.1);">
+                                <span class="text-4xl mr-4">⚠️</span>
+                                <div>
+                                    <h5 class="font-bold">Keselamatan & Kesehatan Kerja (K3)</h5>
+                                    <p class="text-sm text-gray-200">Prioritas utama untuk lingkungan kerja yang aman.</p>
+                                </div>
+                            </div>
+                             <div class="flex items-center p-4 rounded-lg" style="background-color: rgba(255,255,255,0.1);">
+                                <span class="text-4xl mr-4">🤝</span>
+                                <div>
+                                    <h5 class="font-bold">Budaya Kerja Profesional</h5>
+                                    <p class="text-sm text-gray-200">Disiplin, komunikasi, dan kerja sama tim.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="technopreneur">
+                 <h3 class="text-3xl font-bold text-center mb-8">Era Baru: Technopreneur Kreatif 💻</h3>
+                 <div class="card max-w-4xl mx-auto">
+                    <p class="text-center mb-6 text-gray-200">Teknologi membuka jalan bagi wirausahawan kreatif. Sebagai technopreneur, Anda dapat merintis jalur karier sendiri dengan menjadi produser konten digital, pembuat film independen, atau bahkan pengembang aplikasi yang mendukung industri.</p>
+                    <div class="chart-container h-80 md:h-96">
+                        <canvas id="technopreneurChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="potensi-lokal">
+                <h3 class="text-3xl font-bold text-center mb-8">Bagian 2: Menggali Harta Karun Lokal 💡</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="card">
+                        <h4 class="text-2xl font-bold mb-4 text-center">Sumber Inspirasi Tak Terbatas 🌍</h4>
+                        <p class="text-center mb-6 text-gray-200">Indonesia kaya akan budaya yang bisa menjadi sumber ide otentik. Dari kesenian, cerita rakyat, hingga kuliner, setiap elemen memiliki potensi cerita yang unik dan mendalam.</p>
+                        <div class="chart-container h-80 md:h-96">
+                            <canvas id="inspirasiChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h4 class="text-2xl font-bold mb-4 text-center">Dari Ide Menjadi Karya ✍️</h4>
+                        <p class="text-center mb-6 text-gray-200">Proses kreatif mengubah ide mentah menjadi sebuah konsep yang matang dan siap diproduksi, melalui riset, penentuan sudut pandang, identifikasi audiens, hingga perumusan sinopsis.</p>
+                        <div class="flex flex-col space-y-6 items-center">
+                            <div class="flowchart-step w-full text-xs md:text-sm lg:text-base">Riset & Observasi</div>
+                            <div class="flowchart-step w-full text-xs md:text-sm lg:text-base">Tentukan Sudut Pandang</div>
+                            <div class="flowchart-step w-full text-xs md:text-sm lg:text-base">Identifikasi Audiens</div>
+                            <div class="flowchart-step w-full text-xs md:text-sm lg:text-base">Buat Sinopsis</div>
+                        </div>
+                    </div>
+
+                    <div class="card md:col-span-2">
+                        <h4 class="text-2xl font-bold mb-4 text-center">Peluang di Depan Mata 💼</h4>
+                        <p class="text-center mb-6 text-gray-200">Ide-ide berbasis kearifan lokal dapat dikembangkan menjadi berbagai peluang usaha yang menjanjikan, mulai dari konten digital hingga jasa produksi khusus.</p>
+                        <div class="chart-container h-80 md:h-96">
+                            <canvas id="peluangChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-16 pt-8 border-t border-gray-700">
+            <p class="text-gray-400">Infografis ini menunjukkan bahwa bekal teoretis dan praktis, ditambah sentuhan kreativitas dari potensi lokal, akan membuka jalan lebar di industri kreatif.</p>
+            <a href="https://masawan1.github.io/dashboard_D2PK/" class="dashboard-button">Kembali Ke Dashboard</a>
+        </footer>
+
+    </div>
+
+    <script>
+        const tooltipTitleCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            } else {
+                              return label;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        const wrapLabel = (label) => {
+            const maxLength = 16;
+            if (label.length <= maxLength) return label;
+            
+            const words = label.split(' ');
+            let lines = [];
+            let currentLine = '';
+
+            words.forEach(word => {
+                if ((currentLine + word).length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        };
+
+        const chartColors = {
+            red: '#FF6B6B',
+            yellow: '#FFD166',
+            green: '#06D6A0',
+            blue: '#118AB2',
+            darkBlue: '#073B4C'
+        };
+
+        function createGradient(ctx, color) {
+            const chartArea = ctx.chart.chartArea;
+            if (!chartArea) {
+                return color;
+            }
+            const gradient = ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
+            gradient.addColorStop(0, color);
+            gradient.addColorStop(1, 'rgba(255, 255, 255, 0.5)');
+            return gradient;
+        }
+
+        const broadcastingData = {
+            labels: ['Divisi Produksi', 'Divisi Berita', 'Divisi Teknik', 'Divisi Kreatif'].map(wrapLabel),
+            datasets: [{
+                label: 'Peran di Broadcasting',
+                data: [90, 80, 75, 85],
+                backgroundColor: function(context) {
+                    const chart = context.chart;
+                    const chartArea = chart.chartArea;
+                    if (!chartArea) {
+                        return chartColors.green;
+                    }
+                    const gradient = chart.ctx.createLinearGradient(chartArea.left, 0, chartArea.right, 0);
+                    gradient.addColorStop(0, chartColors.green);
+                    gradient.addColorStop(1, 'rgba(255, 255, 255, 0.5)');
+                    return gradient;
+                },
+                borderColor: chartColors.green,
+                borderWidth: 1
+            }]
+        };
+        new Chart(document.getElementById('broadcastingChart'), {
+            type: 'bar',
+            data: broadcastingData,
+            options: { ...tooltipTitleCallback, indexAxis: 'y', maintainAspectRatio: false, scales: { x: { ticks: { color: 'white' } }, y: { ticks: { color: 'white' } } }, plugins: { ...tooltipTitleCallback.plugins, legend: { display: false } } }
+        });
+
+        const perfilmanData = {
+            labels: ['Sutradara', 'Produser', 'Penulis Skenario', 'Sinematografer (Ahli Visual)', 'Editor'].map(wrapLabel),
+            datasets: [{
+                label: 'Peran di Perfilman',
+                data: [95, 85, 80, 90, 75],
+                backgroundColor: function(context) {
+                    const chart = context.chart;
+                    const chartArea = chart.chartArea;
+                    if (!chartArea) {
+                        return chartColors.yellow;
+                    }
+                    const gradient = chart.ctx.createLinearGradient(chartArea.left, 0, chartArea.right, 0);
+                    gradient.addColorStop(0, chartColors.yellow);
+                    gradient.addColorStop(1, 'rgba(255, 255, 255, 0.5)');
+                    return gradient;
+                },
+                borderColor: chartColors.yellow,
+                borderWidth: 1
+            }]
+        };
+        new Chart(document.getElementById('perfilmanChart'), {
+            type: 'bar',
+            data: perfilmanData,
+            options: { ...tooltipTitleCallback, indexAxis: 'y', maintainAspectRatio: false, scales: { x: { ticks: { color: 'white' } }, y: { ticks: { color: 'white' } } }, plugins: { ...tooltipTitleCallback.plugins, legend: { display: false } } }
+        });
+
+        const technopreneurData = {
+            labels: ['Content Creator', 'Digital Filmmaker', 'Developer Aplikasi'].map(wrapLabel),
+            datasets: [{
+                label: 'Jalur Technopreneur',
+                data: [45, 35, 20],
+                backgroundColor: [
+                    '#FF6B6B',
+                    '#FFD166',
+                    '#06D6A0'
+                ],
+                hoverOffset: 4
+            }]
+        };
+        new Chart(document.getElementById('technopreneurChart'), {
+            type: 'doughnut',
+            data: technopreneurData,
+            options: { ...tooltipTitleCallback, maintainAspectRatio: false, plugins: { ...tooltipTitleCallback.plugins, legend: { position: 'top', labels: { color: 'white' } } } }
+        });
+
+        const inspirasiData = {
+            labels: ['Kesenian Tradisional', 'Cerita Rakyat & Mitologi', 'Kuliner Khas', 'Tradisi & Ritual', 'Tokoh Inspiratif'].map(wrapLabel),
+            datasets: [{
+                label: 'Potensi Inspirasi',
+                data: [8, 9, 7, 8, 6],
+                fill: true,
+                backgroundColor: 'rgba(255, 107, 107, 0.2)',
+                borderColor: chartColors.red,
+                pointBackgroundColor: chartColors.red,
+                pointBorderColor: '#fff',
+                pointHoverBackgroundColor: '#fff',
+                pointHoverBorderColor: chartColors.red
+            }]
+        };
+        new Chart(document.getElementById('inspirasiChart'), {
+            type: 'radar',
+            data: inspirasiData,
+            options: { ...tooltipTitleCallback, maintainAspectRatio: false, scales: { r: { angleLines: { color: 'rgba(255,255,255,0.2)' }, grid: { color: 'rgba(255,255,255,0.2)' }, pointLabels: { color: 'white', font: { size: 12 } }, ticks: { color: 'white', backdropColor: 'transparent' } } }, plugins: { ...tooltipTitleCallback.plugins, legend: { display: false } } }
+        });
+
+        const peluangData = {
+            labels: ['Produksi Konten Digital', 'Filmmaking Independen', 'Radio Komunitas', 'Jasa Produksi'].map(wrapLabel),
+            datasets: [{
+                label: 'Peluang Usaha',
+                data: [90, 75, 60, 80],
+                backgroundColor: [chartColors.green, chartColors.yellow, chartColors.red, chartColors.blue],
+                borderWidth: 1
+            }]
+        };
+        new Chart(document.getElementById('peluangChart'), {
+            type: 'bar',
+            data: peluangData,
+            options: { ...tooltipTitleCallback, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { color: 'white' } }, x: { ticks: { color: 'white' } } }, plugins: { ...tooltipTitleCallback.plugins, legend: { display: false } } }
+        });
+    </script>
+</body>
+</html>
